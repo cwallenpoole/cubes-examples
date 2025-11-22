@@ -42,12 +42,12 @@ def report(dim_name=None):
 
     # First we need to get the hierarchy to know the order of levels. Cubes
     # supports multiple hierarchies internally.
-    
+
     dimension = cube.dimension(dim_name)
     hierarchy = dimension.hierarchy()
 
-    # Parse the`cut` request parameter and convert it to a list of 
-    # actual cube cuts. Think of this as of multi-dimensional path, even that 
+    # Parse the`cut` request parameter and convert it to a list of
+    # actual cube cuts. Think of this as of multi-dimensional path, even that
     # for this simple example, we are goint to use only one dimension for
     # browsing.
 
@@ -62,7 +62,7 @@ def report(dim_name=None):
         path = cut.path
     else:
         path = []
-    
+
     #
     # Do the work, do the aggregation.
     #
@@ -78,7 +78,7 @@ def report(dim_name=None):
 
     # Find what level we are on and what is going to be the drill-down level
     # in the hierarchy
-    
+
     levels = hierarchy.levels_for_path(path)
     if levels:
         next_level = hierarchy.next_level(levels[-1])
@@ -100,7 +100,6 @@ def report(dim_name=None):
                             is_last=is_last,
                             details=details)
 
-@app.before_first_request
 def initialize_model():
     global model
     global workspace
@@ -118,6 +117,8 @@ def initialize_model():
     print(MODEL_PATH)
     print(DB_URL)
     #workspace.import_model(MODEL_PATH)
+
 if __name__ == "__main__":
+    initialize_model()  # Initialize before running the app
     app.debug = True
     app.run()

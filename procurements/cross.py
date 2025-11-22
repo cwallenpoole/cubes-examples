@@ -15,20 +15,21 @@ def print_cross_table(onrows, oncolumns, table):
         values_str = "".join(["<td>%s</td>" % (value[0] if value else 0) for value in row])
         row_string = "<tr>%s%s</tr>" % (row_label, values_str)
         out += row_string + "\n"
-        
+
     out += "</table></body></html>"
-    
+
     with open("table.html", "w") as f:
         f.write(out)
-     
+
 ########################################################################
 # Create browsing context
-        
-model = cubes.load_model("vvo_model.json")
-cube = model.cube("contracts")
-workspace = cubes.create_workspace("sql", model, url="sqlite:///vvo_data.sqlite",
-                                    dimension_prefix="dm_",
-                                    fact_prefix="ft_")
+
+workspace = cubes.Workspace()
+workspace.register_default_store("sql", url="sqlite:///vvo_data.sqlite",
+                                  dimension_prefix="dm_",
+                                  fact_prefix="ft_")
+workspace.import_model("procurements.cubesmodel")
+cube = workspace.cube("contracts")
 browser = workspace.browser(cube)
 cell = cubes.Cell(cube)
 
@@ -43,4 +44,4 @@ columns=["date.year"]
 table = result.cross_table(rows, columns, ["contract_amount_sum"])
 print_cross_table(rows, columns, table)
 
-print "Created file: table.html"
+print("Created file: table.html")

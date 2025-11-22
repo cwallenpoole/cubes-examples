@@ -27,14 +27,14 @@
     <ul class="breadcrumb">
 
     <!-- Link to the very top of browsed hierarchy:
-    
+
     cell.rollup_dim(dimension, None).to_str()
-    
+
     cell - currently browsed cell
     cell.rollup_dim(dimension, None) - get to the very top
     .to_str() - convert the cell into a string that can be used in URL
-    
-    see cubes.browser.cuts_to_string() fro more information about the 
+
+    see cubes.browser.cuts_to_string() fro more information about the
     conversion
     -->
 
@@ -42,20 +42,20 @@
 
     {% if levels %}<span class="divider">::</span>{% endif %}
 
-    {% for level in levels %} 
+    {% for level in levels %}
         <li>
         {% if loop.last %}
             {{level.label}}: {{details[loop.index0]._label}}
         {% else %}
-        
-        <!-- 
+
+        <!--
         Create a link to upper levels. The link construction is similar as
         above for the root, just `level` is passed to state concrete
         level to be rolled up to.
         -->
-        
+
         <a href="?cut={{cell.rollup_dim(dimension,level).to_str()}}">
-            {{level.label}}: {{details[loop.index0]._label}} 
+            {{level.label}}: {{details[loop.index0]._label}}
         </a>
         <span class="divider">::</span>
         {% endif %}
@@ -81,13 +81,13 @@
         {% endif %}
         </td>
         <td>{{row.record.record_count}}</td>
-        <td>{{row.record.contract_amount_sum}}</td>
+        <td>{{"{:,.2f}".format(row.record.total_amount|float)}}</td>
     </tr>
     {% endfor %}
     <tr><th>Total</th>
         <th>{{result.summary.record_count}}</th>
-        <th>{{result.summary.amount_sum}}</th></tr>
-        
+        <th>{{"{:,.2f}".format(result.summary.total_amount|float)}}</th></tr>
+
     </tbody>
 </table>
 

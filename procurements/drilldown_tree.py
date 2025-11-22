@@ -22,10 +22,10 @@ cube = browser.cube
 
 def drilldown(cell, dimension):
     """Drill-down and aggregate recursively through als levels of `dimension`.
-    
+
     This function is like recursively traversing directories on a file system
     and aggregating the file sizes, for example.
-    
+
     * `cell` - cube cell to drill-down
     * `dimension` - dimension to be traversed through all levels
     """
@@ -33,12 +33,12 @@ def drilldown(cell, dimension):
     if cell.is_base(dimension):
         return
 
-    result = browser.aggregate(aggregates=["contract_amount_sum"], cell=cell, drilldown=[dimension])
+    result = browser.aggregate(aggregates=["total_amount"], cell=cell, drilldown=[dimension])
 
     # for row in cubes.drilldown_rows(cell, result, dimension):
     for row in result.table_rows(dimension):
         indent = "    " * (len(row.path) - 1)
-        print "%s%s: %d" % (indent, row.label, row.record["contract_amount_sum"])
+        print("%s%s: %d" % (indent, row.label, row.record["total_amount"]))
 
         new_cell = cell.drilldown(dimension, row.key)
         drilldown(new_cell, dimension)
@@ -46,7 +46,7 @@ def drilldown(cell, dimension):
 # Get whole cube
 cell = Cell(cube)
 
-print "Drill down through date hierarchy:"
+print("Drill down through date hierarchy:")
 drilldown(cell, cube.dimension("date"))
 
 # print "Drill down through CPV hierarchy in 2011:"
